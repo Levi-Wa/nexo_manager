@@ -162,7 +162,27 @@ class NexoMainWindow:
         self.log_text.tag_configure('WARN', foreground=DarkTheme.LOG_WARN)
         self.log_text.tag_configure('ERROR', foreground=DarkTheme.LOG_ERROR)
         
+        # Log buttons
+        log_btns = ttk.Frame(self.log_frame)
+        log_btns.pack(fill=tk.X, pady=(5, 0))
+        
+        ttk.Button(log_btns, text="📋 Копировать лог", command=self.copy_log, width=15).pack(side=tk.LEFT, padx=2)
+        ttk.Button(log_btns, text="🗑 Очистить лог", command=self.clear_log, width=15).pack(side=tk.LEFT, padx=2)
+        
         self.log_visible = False
+        
+    def copy_log(self):
+        """Copy log to clipboard"""
+        log_content = self.log_text.get(1.0, tk.END).strip()
+        if log_content:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(log_content)
+            self.log("📋 Log copied to clipboard", "SUCCESS")
+            
+    def clear_log(self):
+        """Clear log"""
+        self.log_text.delete(1.0, tk.END)
+        self.log("🗑 Log cleared", "INFO")
         
     def bind_events(self):
         """Привязка событий"""
