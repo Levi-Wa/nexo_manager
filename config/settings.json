@@ -1,0 +1,18 @@
+{
+  "items_folder": "B:/ServerBizari/plugins/Nexo\\items",
+  "pack_folder": "B:/ServerBizari/plugins/Nexo\\pack",
+  "glyphs_folder": "B:/ServerBizari/plugins/Nexo\\glyphs",
+  "model_template": "assets/{namespace}/models/{path}.json",
+  "texture_template": "assets/{namespace}/textures/{path}.png",
+  "geometry": "1920x1009+104+41",
+  "theme": "dark",
+  "render_mode": "auto",
+  "texture_scale": 400,
+  "show_log": false,
+  "font_size": 10,
+  "auto_save": true,
+  "auto_backup": true,
+  "recent_projects": [],
+  "validate_on_save": true,
+  "show_warnings": true
+}
